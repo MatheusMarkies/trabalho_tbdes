@@ -1,10 +1,4 @@
--- =====================================================================
--- PROJETO FINAL TBDES - UFSCar
--- Sistema de Gestao de Presenca e Projetos - Formula Route UFSCar
--- Script do Banco de Dados (PostgreSQL)
--- =====================================================================
-
--- Limpa as tabelas caso ja existam (mesmo padrao visto em aula)
+-- Limpa as tabelas caso ja existam
 DROP TABLE IF EXISTS registro_presenca, turno_oficina, reuniao, alocacao, projeto, membro, pasta CASCADE;
 
 -- 1. Tabela Pasta
@@ -73,7 +67,7 @@ CREATE TABLE registro_presenca (
 );
 
 -- =====================================================================
--- POPULANDO O BANCO PARA TESTES (DML)
+-- BANCO PARA TESTES
 -- =====================================================================
 
 INSERT INTO pasta VALUES
@@ -117,10 +111,10 @@ INSERT INTO registro_presenca VALUES
     (5, 102, 101, NULL, 1);
 
 -- =====================================================================
--- CONSULTAS BASICAS DE TESTE (SELECT E JOIN VISTOS EM AULA)
+-- CONSULTAS BASICAS DE TESTE
 -- =====================================================================
 
--- 1. Listar todos os membros e suas pastas (incluindo quem ainda nao tem pasta)
+-- 1. Listar todos os membros e suas pastas
 SELECT m.ra, m.nome AS membro, m.cargo, p.nome AS pasta
 FROM membro AS m
 LEFT JOIN pasta AS p ON m.id_pasta = p.id_pasta;
@@ -131,7 +125,7 @@ FROM alocacao AS a
 INNER JOIN membro AS m ON a.ra_membro = m.ra
 INNER JOIN projeto AS pr ON a.id_projeto = pr.id_projeto;
 
--- 3. Consultar presencas nas reunioes (mostrando participante e gerente que fez a chamada)
+-- 3. Consultar presencas nas reunioes
 SELECT r.titulo, r.tipo, participante.nome AS quem_participou, gerente.nome AS quem_chamou
 FROM registro_presenca AS rp
 INNER JOIN reuniao AS r ON rp.id_reuniao = r.id_reuniao
