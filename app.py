@@ -14,7 +14,6 @@ DB_PASS = os.getenv("DB_PASS", "postgres")
 
 
 def conectar():
-    # Tenta conectar ate 10 vezes caso o PostgreSQL do Docker ainda esteja iniciando
     for tentativa in range(1, 11):
         try:
             return psycopg2.connect(
