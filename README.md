@@ -26,8 +26,6 @@ No login (pelo nome do membro), o sistema identifica o cargo e libera as opçõe
 
 ## Comandos Principais (Docker)
 
-> Certifique-se de que o **Docker Desktop** esteja aberto antes de rodar os comandos.
-
 ### Subir o banco de dados
 ```powershell
 docker compose up -d db
